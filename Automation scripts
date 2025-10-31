@@ -1,0 +1,68 @@
+describe('Page Title Check', () => {
+  it('should have the correct title', () => {
+    cy.visit('/');
+    cy.title().should('eq', 'My Application');
+  });
+});
+describe('Login Page', () => {
+  it('should login successfully with valid credentials', () => {
+    cy.visit('/login');
+    cy.get('#email').type('user@example.com');
+    cy.get('#password').type('Password123');
+    cy.get('button[type="submit"]').click();
+    cy.url().should('include', '/dashboard');
+  });
+});
+describe('Invalid Login', () => {
+  it('should show an error message for wrong credentials', () => {
+    cy.visit('/login');
+    cy.get('#email').type('wrong@example.com');
+    cy.get('#password').type('invalid');
+    cy.get('button[type="submit"]').click();
+    cy.contains('Invalid email or password').should('be.visible');
+  });
+});
+describe('Signup Form Validation', () => {
+  it('should show validation errors when required fields are empty', () => {
+    cy.visit('/signup');
+    cy.get('button[type="submit"]').click();
+    cy.get('.error').should('have.length', 3);
+  });
+});
+describe('Button State', () => {
+  it('should disable submit button until form is valid', () => {
+    cy.visit('/contact');
+    cy.get('button[type="submit"]').should('be.disabled');
+    cy.get('#name').type('John Doe');
+    cy.get('#message').type('Hello!');
+    cy.get('button[type="submit"]').should('not.be.disabled');
+  });
+});
+describe('Navigation Links', () => {
+  it('should navigate to About page', () => {
+    cy.visit('/');
+    cy.contains('About Us').click();
+    cy.url().should('include', '/about');
+  });
+});
+describe('Table Verification', () => {
+  it('should contain expected user data', () => {
+    cy.visit('/users');
+    cy.get('table tr').should('have.length.greaterThan', 1);
+    cy.contains('td', 'John Doe').should('be.visible');
+  });
+});
+describe('Search Bar', () => {
+  it('should return matching results', () => {
+    cy.visit('/products');
+    cy.get('input[placeholder="Search"]').type('Laptop');
+    cy.get('.search-results').should('contain.text', 'Laptop');
+  });
+});
+describe('Dropdown', () => {
+  it('should select the correct option', () => {
+    cy.visit('/settings');
+    cy.get('#language').select('English');
+    cy.get('#language').should('have.value', 'en');
+  });
+});
